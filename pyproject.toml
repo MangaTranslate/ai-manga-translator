@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-manga-translator"
+version = "0.1.0"
+description = "Cross-page manga translation prompt assembler, character glossary and honorific consistency validator, bubble-aware image tile planner, and async MangaTranslate API v3 client."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+  { name = "Ethan Lin", email = "hello@mangatranslate.com" },
+  { name = "Kely Jian", email = "hello@mangatranslate.com" },
+  { name = "Richard Long", email = "hello@mangatranslate.com" },
+]
+keywords = [
+  "ai-manga-translator",
+  "manga-translator",
+  "manga",
+  "manhwa",
+  "webtoon",
+  "comics",
+  "translation",
+  "glossary",
+  "ocr",
+  "localization",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Text Processing :: Linguistic",
+  "Topic :: Multimedia :: Graphics",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://www.mangatranslate.com/ai-manga-translator/"
+Documentation = "https://www.mangatranslate.com/developers/"
+Repository = "https://github.com/MangaTranslate/ai-manga-translator"
+Issues = "https://github.com/MangaTranslate/ai-manga-translator/issues"
+
+[project.scripts]
+ai-manga-translator = "ai_manga_translator.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ai_manga_translator"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/README.md",
+  "/LICENSE",
+  "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "RUF"]
+ignore = ["RUF001"]
